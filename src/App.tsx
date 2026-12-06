@@ -1,21 +1,40 @@
 import { useEffect, useState } from 'react';
 import './index.css';
-import type { AuthResponse, DashboardPayload } from '../shared/types.ts';
 
 export default function App() {
-  const [data, setData] = useState<DashboardPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('/api/health')
-      .then((response) => {
-        if (!response.ok) throw new Error(`API health check failed (${response.status})`);
-        return response.json();
-      })
-      .then(() => setError(null))
-      .catch((reason: unknown) => {
-        setError(reason instanceof Error ? reason.message : 'Unable to reach the API');
-      });
+    let cancelled = false;
+
+    async function checkHealth() {
+      try {
+        const response = await fetch('/api/health', {
+          headers: { Accept: 'application/json' },
+          cache: 'no-store',
+        });
+
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok) {
+          throw new Error(`API health check failed (${response.status})`);
+        }
+        if (!contentType.includes('application/json')) {
+          throw new Error('API returned HTML instead of JSON');
+        }
+
+        await response.json();
+        if (!cancelled) setError(null);
+      } catch (reason) {
+        if (!cancelled) {
+          setError(reason instanceof Error ? reason.message : 'Unable to reach the API');
+        }
+      }
+    }
+
+    void checkHealth();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
