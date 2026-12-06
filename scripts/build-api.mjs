@@ -13,6 +13,7 @@ await build({
   target: 'node20',
   outfile: 'api/index.js',
   external: ['express', 'cors'],
+  packages: 'bundle',
   banner: {
     js: '// Auto-generated Vercel Serverless Function bundle from server/index.ts',
   },

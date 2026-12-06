@@ -11,7 +11,7 @@
     "build:api": "node scripts/build-api.mjs",
     "build": "npm run build:api && vite build",
     "preview": "vite preview",
-    "test": "node --test server/tests/engine.test.ts"
+    "test": "node --test --experimental-strip-types server/tests/engine.test.ts"
   },
   "engines": {
     "node": ">=20.0.0"
