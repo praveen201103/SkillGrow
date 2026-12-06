@@ -8,8 +8,7 @@
     "dev": "node scripts/dev.mjs",
     "server": "node server/index.ts",
     "client": "vite",
-    "build:api": "node scripts/build-api.mjs",
-    "build": "npm run build:api && vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "test": "node --test --experimental-strip-types server/tests/engine.test.ts"
   },
@@ -30,7 +29,6 @@
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
-    "esbuild": "^0.25.12",
     "tailwindcss": "^4.0.9",
     "typescript": "^5.7.3",
     "vite": "^6.1.1"
